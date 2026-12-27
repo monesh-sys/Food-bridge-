@@ -1,0 +1,101 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Pro tools | FoodBridge</title>
+
+    <!-- FoodBridge Favicon -->
+    <link rel="icon" type="image/png" href="images/foodbridge-logo.png">
+    <link rel="apple-touch-icon" href="images/foodbridge-logo.png">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Logo Styling -->
+    <style>
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="app-header">
+
+        <a class="brand" href="index.html">
+            <img
+                src="images/foodbridge-logo.png"
+                alt="FoodBridge Logo"
+                class="brand-logo"
+            >
+            <span>FoodBridge</span>
+        </a>
+
+        <div class="header-user">
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <button id="logoutButton" class="btn btn-outline btn-small">
+                Log out
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- APPLICATION LAYOUT -->
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <span class="sidebar-label">WORKSPACE</span>
+
+            <a class="side-link" href="dashboard.html">
+                ▦ Dashboard
+            </a>
+
+            <a class="side-link" href="donate.html">
+                ＋ Publish donation
+            </a>
+
+            <a class="side-link" href="requests.html">
+                ☷ Food requests
+            </a>
+<a class="side-link active" href="pro.html">◆ Pro tools</a>
+<a class="side-link" href="plans.html">★ Plans</a>
+
+            <a class="side-link hidden" id="adminNav" href="admin.html">
+                ⚙ Admin panel
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="app-main"><div class="page-heading"><div><span class="eyebrow">PRO</span><h1>Pro tools</h1><p>Preparation tracking and reports.</p></div></div><div id="pageMessage" class="message hidden"></div><div id="locked" class="message hidden">Pro tools are for donors on Pro Starter or Pro Growth. <a href="plans.html">See plans</a></div><div id="proContent" class="hidden"><section class="stats-grid"><article class="stat-card"><span>Listings</span><strong id="total">0</strong></article><article class="stat-card"><span>Completed</span><strong id="completed">0</strong></article><article class="stat-card"><span>Expired while still available</span><strong id="lapsed">0</strong></article></section><section class="panel"><h2>Add a preparation record</h2><form id="prepForm" class="form-grid"><label>Date<input id="date" type="date" required></label><label>Food item<input id="item" maxlength="80" required></label><label>Portions prepared<input id="prepared" type="number" min="1" required></label><label>Portions sold or served<input id="served" type="number" min="0" required></label><div class="span-2"><button class="btn btn-primary">Save record</button></div></form></section><section class="panel"><h2>Preparation suggestions (need 3 records per item)</h2><div class="table-wrap"><table><thead><tr><th>Item</th><th>Data used</th><th>Average prepared</th><th>Average served</th><th>Suggestion</th></tr></thead><tbody id="advice"></tbody></table></div></section><section class="panel"><h2>Preparation records</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Item</th><th>Prepared</th><th>Served</th><th>Surplus</th></tr></thead><tbody id="records"></tbody></table></div></section><button id="download" class="btn btn-outline">Download CSV</button><section class="panel"><h2>Donations by category</h2><div class="table-wrap"><table><thead><tr><th>Category</th><th>Listings</th><th>Completed</th><th>Expired</th></tr></thead><tbody id="categories"></tbody></table></div></section><div id="growth" class="hidden"><section class="panel"><h2>Monthly comparison (Growth)</h2><div class="table-wrap"><table><thead><tr><th>Month</th><th>Listings</th><th>Completed</th><th>Expired</th></tr></thead><tbody id="months"></tbody></table></div></section></div></div></main>
+
+    </div>
+
+
+    <!-- DONATION JAVASCRIPT -->
+    <script type="module" src="js/pro.js"></script>
+
+</body>
+</html>

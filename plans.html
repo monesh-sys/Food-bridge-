@@ -1,0 +1,108 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Plans | FoodBridge</title>
+
+    <!-- FoodBridge Favicon -->
+    <link rel="icon" type="image/png" href="images/foodbridge-logo.png">
+    <link rel="apple-touch-icon" href="images/foodbridge-logo.png">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Logo Styling -->
+    <style>
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="app-header">
+
+        <a class="brand" href="index.html">
+            <img
+                src="images/foodbridge-logo.png"
+                alt="FoodBridge Logo"
+                class="brand-logo"
+            >
+            <span>FoodBridge</span>
+        </a>
+
+        <div class="header-user">
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <button id="logoutButton" class="btn btn-outline btn-small">
+                Log out
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- APPLICATION LAYOUT -->
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <span class="sidebar-label">WORKSPACE</span>
+
+            <a class="side-link" href="dashboard.html">
+                ▦ Dashboard
+            </a>
+
+            <a class="side-link" href="donate.html">
+                ＋ Publish donation
+            </a>
+
+            <a class="side-link" href="requests.html">
+                ☷ Food requests
+            </a>
+<a class="side-link" href="pro.html">◆ Pro tools</a>
+<a class="side-link active" href="plans.html">★ Plans</a>
+
+            <a class="side-link hidden" id="adminNav" href="admin.html">
+                ⚙ Admin panel
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="app-main">
+<div class="page-heading"><div><span class="eyebrow">SUBSCRIPTION</span><h1>Plans</h1><p id="currentPlan">Loading…</p></div></div>
+<p class="message">Pay by UPI, then enter the UTR number. Pro starts after an admin confirms the payment. Plans do not renew automatically.</p>
+<div id="pageMessage" class="message hidden"></div>
+<section class="stats-grid" id="planList"></section>
+<section class="panel hidden" id="payBox"><h2 id="payTitle"></h2><img id="payQr" alt="UPI payment QR code" width="260" height="260"><p>UPI ID: <b>7338789676@fam</b></p><p><a id="payLink" class="btn btn-outline">Open UPI app (phone)</a></p><form id="payForm"><label>12-digit UTR number<input id="utr" inputmode="numeric" maxlength="12" required></label><button class="btn btn-primary">I have paid</button></form></section>
+<section class="panel"><h2>My payments</h2><ul id="planHistory"></ul></section>
+</main>
+
+    </div>
+
+
+    <!-- DONATION JAVASCRIPT -->
+    <script type="module" src="js/plans.js"></script>
+
+</body>
+</html>
